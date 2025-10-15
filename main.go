@@ -128,7 +128,7 @@ func main() {
 		width    = 20
 		height   = 15
 	)
-
+	frameCounter := 0
 	rand.Seed(time.Now().UnixNano())
 	rl.InitWindow(int32(width*tileSize), int32(height*tileSize), "Go A* Pathfinding")
 	defer rl.CloseWindow()
@@ -139,6 +139,7 @@ func main() {
 	monster := Entity{Pos: Vec2{X: width - 3, Y: height - 3}}
 
 	for !rl.WindowShouldClose() {
+		frameCounter++
 		// --- Eingabe Spieler ---
 		move := Vec2{}
 		if rl.IsKeyPressed(rl.KeyUp) {
@@ -156,9 +157,11 @@ func main() {
 		}
 
 		// --- Monsterpfad berechnen ---
-		path := AStar(gameMap, monster.Pos, player.Pos)
-		if len(path) > 0 {
-			monster.Pos = path[0]
+		if frameCounter%10 == 0 {
+			path := AStar(gameMap, monster.Pos, player.Pos)
+			if len(path) > 0 {
+				monster.Pos = path[0]
+			}
 		}
 
 		// --- Rendering ---
