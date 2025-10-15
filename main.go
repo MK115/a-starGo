@@ -4,7 +4,6 @@ import (
 	"container/heap"
 	"math"
 	"math/rand"
-	"time"
 
 	rl "github.com/gen2brain/raylib-go/raylib"
 )
@@ -64,11 +63,11 @@ type Node struct {
 
 type PriorityQueue []*Node
 
-func (pq PriorityQueue) Len() int            { return len(pq) }
-func (pq PriorityQueue) Less(i, j int) bool  { return pq[i].F < pq[j].F }
-func (pq PriorityQueue) Swap(i, j int)       { pq[i], pq[j] = pq[j], pq[i] }
-func (pq *PriorityQueue) Push(x interface{}) { *pq = append(*pq, x.(*Node)) }
-func (pq *PriorityQueue) Pop() interface{} {
+func (pq PriorityQueue) Len() int           { return len(pq) }
+func (pq PriorityQueue) Less(i, j int) bool { return pq[i].F < pq[j].F }
+func (pq PriorityQueue) Swap(i, j int)      { pq[i], pq[j] = pq[j], pq[i] }
+func (pq *PriorityQueue) Push(x any)        { *pq = append(*pq, x.(*Node)) }
+func (pq *PriorityQueue) Pop() any {
 	old := *pq
 	n := len(old)
 	x := old[n-1]
@@ -129,7 +128,6 @@ func main() {
 		height   = 15
 	)
 	frameCounter := 0
-	rand.Seed(time.Now().UnixNano())
 	rl.InitWindow(int32(width*tileSize), int32(height*tileSize), "Go A* Pathfinding")
 	defer rl.CloseWindow()
 	rl.SetTargetFPS(10)
@@ -169,7 +167,7 @@ func main() {
 		rl.ClearBackground(rl.Black)
 
 		for y := 0; y < height; y++ {
-			for x := 0; x < width; x++ {
+			for x := range width {
 				col := rl.DarkGray
 				if gameMap.Tiles[y][x].Walkable {
 					col = rl.LightGray
